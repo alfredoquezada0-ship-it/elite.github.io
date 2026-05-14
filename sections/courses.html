@@ -1,0 +1,114 @@
+<!-- ============================================================
+     SECTION PARTIAL — Cursos Destacados
+     Card buttons fire openModal(id) defined in js/modules/modal.js
+     To add a course: add an entry in js/data/courses.js, then
+     duplicate a card block here with the matching data-modal-course id.
+     ============================================================ -->
+
+<section class="section courses" id="cursos" aria-labelledby="cursos-heading">
+  <div class="container">
+
+    <p class="label fade-in">Programas de Formación</p>
+    <h2 class="headline fade-in" id="cursos-heading">Cursos Destacados</h2>
+    <p class="subtext fade-in">
+      Programas diseñados con metodología práctica para llevarte desde el
+      conocimiento hasta la acción financiera real.
+    </p>
+
+    <div class="courses__grid">
+
+      <!-- ── Inversiones para Principiantes ── -->
+      <article class="card fade-in" aria-label="Curso: Inversiones para Principiantes">
+        <div class="card__icon" aria-hidden="true">📈</div>
+        <p class="card__tag">Nivel Inicial</p>
+        <h3 class="card__title">Inversiones para Principiantes</h3>
+        <p class="card__desc">
+          Domina los fundamentos de la inversión: mercados, instrumentos,
+          riesgo y retorno. Construye tu primer portafolio con confianza.
+        </p>
+        <div class="card__footer">
+          <span class="card__meta">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="6" stroke="#8892A4" stroke-width="1.2"/>
+              <path d="M7 4v3.5l2 2" stroke="#8892A4" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            6 semanas
+          </span>
+          <button class="btn--outline-gold" data-modal-course="inversiones">
+            Saber Más
+          </button>
+        </div>
+      </article>
+
+      <!-- ── Bienes Raíces Globales ── -->
+      <article class="card fade-in" aria-label="Curso: Bienes Raíces Globales">
+        <div class="card__icon" aria-hidden="true">🏛️</div>
+        <p class="card__tag">Avanzado</p>
+        <h3 class="card__title">Bienes Raíces Globales</h3>
+        <p class="card__desc">
+          Estrategias para invertir en propiedades internacionales. Desde
+          mercados emergentes hasta los principales hubs inmobiliarios del mundo.
+        </p>
+        <div class="card__footer">
+          <span class="card__meta">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="6" stroke="#8892A4" stroke-width="1.2"/>
+              <path d="M7 4v3.5l2 2" stroke="#8892A4" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            8 semanas
+          </span>
+          <button class="btn--outline-gold" data-modal-course="bienes">
+            Saber Más
+          </button>
+        </div>
+      </article>
+
+      <!-- ── Estrategias de Patrimonio ── -->
+      <article class="card fade-in" aria-label="Curso: Estrategias de Patrimonio">
+        <div class="card__icon" aria-hidden="true">💼</div>
+        <p class="card__tag">Premium</p>
+        <h3 class="card__title">Estrategias de Patrimonio</h3>
+        <p class="card__desc">
+          Planificación patrimonial integral: estructuras legales, protección
+          de activos, optimización fiscal y transmisión generacional.
+        </p>
+        <div class="card__footer">
+          <span class="card__meta">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="6" stroke="#8892A4" stroke-width="1.2"/>
+              <path d="M7 4v3.5l2 2" stroke="#8892A4" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            10 semanas
+          </span>
+          <button class="btn--outline-gold" data-modal-course="patrimonio">
+            Saber Más
+          </button>
+        </div>
+      </article>
+
+      <!-- ── Evolución de la Reputación ── -->
+      <article class="card fade-in" aria-label="Curso: Evolución de la Reputación">
+        <div class="card__icon" aria-hidden="true">⭐</div>
+        <p class="card__tag">Especialización</p>
+        <h3 class="card__title">Evolución de la Reputación</h3>
+        <p class="card__desc">
+          Construye y gestiona tu marca financiera personal. Usa la reputación
+          como palanca para acceder a mejores oportunidades de inversión.
+        </p>
+        <div class="card__footer">
+          <span class="card__meta">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="6" stroke="#8892A4" stroke-width="1.2"/>
+              <path d="M7 4v3.5l2 2" stroke="#8892A4" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            7 semanas
+          </span>
+          <button class="btn--outline-gold" data-modal-course="reputacion">
+            Saber Más
+          </button>
+        </div>
+      </article>
+
+    </div><!-- /.courses__grid -->
+  </div><!-- /.container -->
+</section>

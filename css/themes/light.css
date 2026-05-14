@@ -1,0 +1,84 @@
+/* ============================================================
+   THEME — Light mode
+   Applied when <html data-theme="light">.
+   Overrides every token from variables.css; gold stays the same.
+   ============================================================ */
+
+[data-theme="light"] {
+  --bg-primary:   #DDE3F0;
+  --bg-secondary: #E6EBF5;
+  --bg-tertiary:  #CDD5E8;
+
+  --text-primary:   #0A0F1E;
+  --text-secondary: #3A4460;
+
+  --glass-bg:     rgba(0, 0, 0, 0.05);
+  --glass-border: rgba(0, 0, 0, 0.13);
+
+  --gold-dim:  rgba(201, 168, 76, 0.14);
+  --gold-glow: rgba(201, 168, 76, 0.28);
+}
+
+/* Hero orbs are too dark on light bg — lighten them */
+[data-theme="light"] .hero {
+  background: var(--bg-primary);
+}
+
+[data-theme="light"] .hero__orb--1 {
+  opacity: 0.06;
+}
+
+[data-theme="light"] .hero__orb--2 {
+  background: #c5d4f5;
+  opacity: 0.5;
+}
+
+[data-theme="light"] .hero__orb--3 {
+  opacity: 0.04;
+}
+
+[data-theme="light"] .hero__grid {
+  background-image:
+    linear-gradient(rgba(10, 15, 30, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 15, 30, 0.04) 1px, transparent 1px);
+}
+
+/* Cards need a solid shadow on light bg instead of glow */
+[data-theme="light"] .card:hover {
+  box-shadow: 0 16px 48px rgba(10, 15, 30, 0.12), 0 0 0 1px rgba(201, 168, 76, 0.2);
+}
+
+/* Navbar scrolled state */
+[data-theme="light"] .navbar.scrolled {
+  background: rgba(244, 246, 251, 0.88);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile menu drawer */
+[data-theme="light"] .navbar__mobile {
+  background: var(--bg-primary);
+}
+
+/* Mentor badge overlay */
+[data-theme="light"] .mentor__badge {
+  background: rgba(244, 246, 251, 0.92);
+}
+
+/* Modal overlay */
+[data-theme="light"] .modal-overlay {
+  background: rgba(10, 15, 30, 0.5);
+}
+
+[data-theme="light"] .modal {
+  background: var(--bg-secondary);
+}
+
+/* Footer */
+[data-theme="light"] .footer {
+  background: var(--bg-primary);
+}
+
+/* Scrollbar */
+[data-theme="light"] ::-webkit-scrollbar-track { background: var(--bg-primary); }
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: #c8d0e4; }
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: var(--gold); }

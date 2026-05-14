@@ -1,0 +1,33 @@
+/* ============================================================
+   LAYOUT — section shell, inner container, shared grid helpers
+   ============================================================ */
+
+/* Every page section gets this wrapper */
+.section {
+  padding: var(--section-pad-v) 0;
+}
+
+.section--alt  { background: var(--bg-secondary); }
+.section--dark { background: var(--bg-tertiary); }
+
+/* Centered content container */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--section-pad-h);
+}
+
+/* Responsive 2-col grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}

@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hamilsohn — Cursos Digitales de Finanzas e Inversiones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy: #0D1B3E;
+    --navy-2: #142554;
+    --navy-3: #1B2E66;
+    --gold: #C8A84B;
+    --gold-2: #B89635;
+    --gold-soft: #E9DAA6;
+    --ink: #0B1430;
+    --ink-2: #344063;
+    --muted: #6B7493;
+    --paper: #FFFFFF;
+    --bg: #F6F4EE;
+    --bg-2: #EFEBE0;
+    --line: rgba(13,27,62,0.10);
+    --shadow-sm: 0 2px 6px rgba(13,27,62,0.06), 0 1px 2px rgba(13,27,62,0.04);
+    --shadow-md: 0 10px 30px -8px rgba(13,27,62,0.18), 0 4px 10px rgba(13,27,62,0.06);
+    --shadow-lg: 0 30px 60px -20px rgba(13,27,62,0.30), 0 8px 20px rgba(13,27,62,0.08);
+    --shadow-gold: 0 12px 30px -10px rgba(200,168,75,0.55);
+    --ease: cubic-bezier(.22,.61,.36,1);
+    --radius-sm: 12px;
+    --radius: 18px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body{
+    margin:0;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  a{ color: inherit; text-decoration: none; }
+  button{ font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  img{ display:block; max-width:100%; }
+
+  .container{
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ============ NAVBAR ============ */
+  .nav{
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    transition: background .35s var(--ease), box-shadow .35s var(--ease), backdrop-filter .35s var(--ease);
+  }
+  .nav.is-scrolled{
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    box-shadow: 0 1px 0 var(--line), 0 8px 24px -16px rgba(13,27,62,0.18);
+  }
+  .nav-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 78px;
+  }
+  .brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+  .brand-mark{
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%);
+    color: var(--gold);
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 19px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-mark::after{
+    content:"";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, transparent 50%, rgba(200,168,75,0.18) 50%);
+  }
+  .brand-mark span{ position: relative; z-index: 1; }
+  .nav-links{
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    list-style: none; margin: 0; padding: 0;
+  }
+  .nav-link{
+    position: relative;
+    padding: 10px 16px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink-2);
+    border-radius: 10px;
+    transition: color .25s var(--ease), background .25s var(--ease);
+  }
+  .nav-link:hover{ color: var(--navy); }
+  .nav-link.is-active{ color: var(--gold-2); }
+  .nav-link.is-active::after{
+    content:"";
+    position: absolute;
+    left: 16px; right: 16px; bottom: 4px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position: relative;
+    background: var(--navy);
+    color: #fff;
+    overflow: hidden;
+    padding: 168px 0 120px;
+    isolation: isolate;
+  }
+  .hero::before{
+    content:"";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(900px 600px at 85% 30%, rgba(200,168,75,0.18), transparent 60%),
+      radial-gradient(700px 500px at 10% 90%, rgba(27,46,102,0.6), transparent 70%);
+    z-index: -1;
+  }
+  .hero-grid-bg{
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    z-index: -1;
+  }
+  .hero-inner{
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .eyebrow{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(200,168,75,0.10);
+    border: 1px solid rgba(200,168,75,0.35);
+    color: var(--gold-soft);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .eyebrow-dot{
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(200,168,75,0.2);
+  }
+  h1.hero-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(40px, 5.4vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin: 0 0 22px;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .hero-title em{
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .hero-sub{
+    font-size: 19px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.78);
+    margin: 0 0 36px;
+    max-width: 560px;
+    text-wrap: pretty;
+  }
+  .hero-ctas{
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 26px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    transition: transform .25s var(--ease), box-shadow .35s var(--ease), background .25s var(--ease), color .25s var(--ease);
+    will-change: transform;
+  }
+  .btn-gold{
+    background: var(--gold);
+    color: var(--navy);
+    box-shadow: var(--shadow-gold);
+  }
+  .btn-gold:hover{
+    background: var(--gold-2);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -12px rgba(200,168,75,0.65);
+  }
+  .btn-ghost{
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .btn-ghost:hover{
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.32);
+  }
+  .btn-arrow{
+    width: 22px; height: 22px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    transition: transform .25s var(--ease);
+  }
+  .btn-gold:hover .btn-arrow{ transform: translateX(3px); }
+
+  .hero-stats{
+    display: flex;
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+  }
+  .stat-num{
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-label{
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  /* hero illustration */
+  .hero-art{
+    position: relative;
+    aspect-ratio: 1/1;
+    max-width: 520px;
+    margin-left: auto;
+  }
+  .hero-art-card{
+    position: absolute;
+    border-radius: var(--radius-lg);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 22px;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-art-card.main{
+    inset: 8% 8% 32% 8%;
+    background: linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+  }
+  .ha-row{ display:flex; align-items:center; justify-content: space-between; }
+  .ha-tag{
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--gold); text-transform: uppercase;
+    padding: 5px 10px; border-radius: var(--radius-pill);
+    background: rgba(200,168,75,0.12);
+    border: 1px solid rgba(200,168,75,0.30);
+  }
+  .ha-dot{ width:8px; height:8px; border-radius:50%; background:#5BE2A4; box-shadow:0 0 0 4px rgba(91,226,164,0.18); }
+  .ha-title{
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 500;
+    margin: 14px 0 4px; color:#fff;
+    letter-spacing:-0.01em;
+  }
+  .ha-sub{ font-size: 12px; color: rgba(255,255,255,0.6); }
+  .ha-chart{
+    margin-top: 18px;
+    height: 110px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(200,168,75,0.06), transparent);
+    border: 1px dashed rgba(200,168,75,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .ha-chart svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .ha-figures{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin-top: 14px;
+  }
+  .ha-fig{
+    padding: 10px 12px; border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .ha-fig-n{ font-family:'Fraunces',serif; color:#fff; font-size:18px; letter-spacing:-0.01em; }
+  .ha-fig-l{ font-size:10px; color: rgba(255,255,255,0.55); margin-top:2px; letter-spacing:.04em; text-transform: uppercase; }
+
+  .hero-art-card.kpi{
+    inset: auto 0 0 30%;
+    width: 70%;
+    height: 26%;
+    display:flex; align-items:center; gap: 16px;
+    background: linear-gradient(135deg, rgba(200,168,75,0.18), rgba(200,168,75,0.04));
+    border-color: rgba(200,168,75,0.32);
+  }
+  .kpi-circle{
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    display: grid; place-items: center;
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px;
+  }
+  .kpi-text strong{
+    display:block; font-size:14px; color:#fff; font-weight:700;
+  }
+  .kpi-text span{ font-size: 12px; color: rgba(255,255,255,0.65); }
+
+  .hero-art-orb{
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    top: -30px; right: -30px;
+    background: radial-gradient(circle at 30% 30%, rgba(200,168,75,0.55), rgba(200,168,75,0) 65%);
+    filter: blur(10px);
+    z-index: -1;
+  }
+
+  /* ============ SECTION TITLES ============ */
+  .section{ padding: 120px 0; position: relative; }
+  .section-head{
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 64px;
+  }
+  .section-eyebrow{
+    display:inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    margin-bottom: 18px;
+  }
+  .section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(32px, 3.6vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .section-sub{
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ============ COURSES ============ */
+  .courses{ background: var(--bg); }
+  .course-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .course-card{
+    position: relative;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    border: 1px solid var(--line);
+    display: flex; flex-direction: column;
+  }
+  .course-card:hover{
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+  .course-top{
+    background: linear-gradient(165deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 30px 24px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .course-top::after{
+    content:"";
+    position: absolute;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,168,75,0.18), transparent 65%);
+    top: -120px; right: -100px;
+  }
+  .course-icon{
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: rgba(200,168,75,0.14);
+    border: 1px solid rgba(200,168,75,0.32);
+    display: grid; place-items: center;
+    color: var(--gold);
+    margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+  .course-cat{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold-soft);
+    font-weight: 700;
+    position: relative; z-index: 1;
+  }
+  .course-num{
+    position: absolute;
+    top: 22px; right: 22px;
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    color: rgba(255,255,255,0.12);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .course-body{
+    padding: 24px 24px 28px;
+    display: flex; flex-direction: column; flex: 1;
+  }
+  .course-title{
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    margin: 0 0 10px;
+  }
+  .course-desc{
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 0 0 20px;
+    flex: 1;
+  }
+  .course-meta{
+    display:flex; gap: 14px; font-size: 12px;
+    color: var(--ink-2);
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .course-meta span{ display:flex; align-items:center; gap:5px; }
+  .btn-saber{
+    align-self: flex-start;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 11px 20px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+    transition: background .25s var(--ease), transform .25s var(--ease);
+  }
+  .btn-saber:hover{ background: var(--gold-2); transform: translateX(3px); }
+
+  /* ============ MENTOR ============ */
+  .mentor{
+    background: var(--bg-2);
+    overflow: hidden;
+  }
+  .mentor-grid{
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .mentor-photo{
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-3) 100%);
+    box-shadow: var(--shadow-lg);
+  }
+  .mentor-photo::before{
+    content:"";
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 22px);
+  }
+  .mentor-photo-tag{
+    position: absolute;
+    top: 24px; left: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 8px;
+    background: rgba(13,27,62,0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #fff;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .mentor-photo-tag .dot{ width:6px; height:6px; background: var(--gold); border-radius: 50%; }
+  .mentor-photo-placeholder{
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    text-align: center;
+    color: rgba(255,255,255,0.55);
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+  .mentor-photo-placeholder svg{ margin-bottom: 14px; }
+  .mentor-card-overlay{
+    position: absolute;
+    bottom: 24px; left: 24px; right: 24px;
+    padding: 18px 20px;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .mentor-card-overlay strong{
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    color: var(--navy);
+    display: block;
+    font-weight: 600;
+  }
+  .mentor-card-overlay span{
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .mentor-signature{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--gold-2);
+    font-size: 22px;
+  }
+
+  .mentor-content h2{
+    margin: 0 0 24px;
+    text-align: left;
+  }
+  .mentor-content .section-eyebrow{ text-align: left; }
+  .mentor-bio p{
+    color: var(--ink-2);
+    font-size: 16.5px;
+    line-height: 1.65;
+    margin: 0 0 16px;
+  }
+  .mentor-bio p:first-of-type::first-letter{
+    font-family: 'Fraunces', serif;
+    font-size: 54px;
+    float: left;
+    line-height: .9;
+    padding: 8px 12px 0 0;
+    color: var(--gold-2);
+    font-weight: 500;
+  }
+  .mentor-creds{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .cred-num{
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .cred-num em{ color: var(--gold-2); font-style: normal; }
+  .cred-label{
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  /* ============ ASESORÍA CTA ============ */
+  .asesoria{
+    padding: 100px 0;
+    background: var(--paper);
+  }
+  .asesoria-card{
+    position: relative;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--navy-3) 100%);
+    border-radius: 28px;
+    padding: 70px 64px;
+    color: #fff;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 40px;
+    align-items: center;
+    box-shadow: var(--shadow-lg);
+  }
+  .asesoria-card::before{
+    content:"";
+    position: absolute;
+    width: 460px; height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,168,75,0.32) 0%, transparent 70%);
+    top: -200px; right: -120px;
+  }
+  .asesoria-card::after{
+    content:"";
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(180deg, black, transparent);
+  }
+  .asesoria-icon{
+    width: 88px; height: 88px;
+    background: var(--gold);
+    border-radius: 22px;
+    display: grid; place-items: center;
+    color: var(--navy);
+    box-shadow: 0 18px 40px -10px rgba(200,168,75,0.55);
+    position: relative; z-index: 1;
+    flex-shrink: 0;
+  }
+  .asesoria-text{ position: relative; z-index: 1; }
+  .asesoria-text .section-eyebrow{ color: var(--gold); }
+  .asesoria-text h2{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    margin: 6px 0 12px;
+    color: #fff;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .asesoria-text p{
+    color: rgba(255,255,255,0.75);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0;
+    line-height: 1.6;
+  }
+  .asesoria-cta{ position: relative; z-index: 1; }
+  .btn-wa{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 28px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    font-size: 15.5px;
+    box-shadow: var(--shadow-gold);
+    transition: transform .25s var(--ease), background .25s var(--ease), box-shadow .35s var(--ease);
+  }
+  .btn-wa:hover{
+    background: var(--gold-2);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px -10px rgba(200,168,75,0.7);
+  }
+  .btn-wa svg{ width: 18px; height: 18px; }
+
+  /* ============ FOOTER ============ */
+  .footer{
+    background: var(--navy);
+    color: rgba(255,255,255,0.75);
+    padding: 80px 0 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer::before{
+    content:""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center top, black 30%, transparent 80%);
+  }
+  .footer-grid{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 56px;
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .footer-brand .brand{ color: #fff; margin-bottom: 18px; }
+  .footer-brand p{
+    color: rgba(255,255,255,0.55);
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0 0 24px;
+    max-width: 320px;
+  }
+  .footer-social{
+    display: flex; gap: 10px;
+  }
+  .social-btn{
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    display: grid; place-items: center;
+    color: rgba(255,255,255,0.7);
+    transition: all .25s var(--ease);
+  }
+  .social-btn:hover{
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .footer-col h4{
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 22px;
+  }
+  .footer-col ul{
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .footer-col a{
+    color: rgba(255,255,255,0.65);
+    font-size: 14.5px;
+    transition: color .25s var(--ease);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .footer-col a:hover{ color: var(--gold); }
+  .footer-contact-item{
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.65);
+  }
+  .footer-contact-item svg{
+    color: var(--gold);
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .footer-bottom{
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    position: relative;
+  }
+  .footer-legal{ display: flex; gap: 24px; }
+  .footer-legal a:hover{ color: var(--gold); }
+
+  /* ============ MODAL ============ */
+  .modal-backdrop{
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(13,27,62,0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: grid; place-items: center;
+    padding: 24px;
+    animation: fadeIn .25s var(--ease);
+  }
+  .modal{
+    background: #fff;
+    border-radius: 22px;
+    max-width: 580px;
+    width: 100%;
+    max-height: 88vh;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: pop .35s var(--ease);
+    display: flex; flex-direction: column;
+  }
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+  @keyframes pop{
+    from{ opacity:0; transform: translateY(14px) scale(.97); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+  .modal-head{
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+    padding: 28px 32px;
+    color: #fff;
+    position: relative;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .modal-head::after{
+    content:"";
+    position: absolute; top: -50px; right: -50px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,168,75,0.22), transparent 65%);
+  }
+  .modal-icon{
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: rgba(200,168,75,0.14);
+    border: 1px solid rgba(200,168,75,0.32);
+    display: grid; place-items: center;
+    color: var(--gold);
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .modal-head-text{ position: relative; z-index: 1; }
+  .modal-cat{
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--gold-soft); font-weight: 700;
+  }
+  .modal-title{
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 4px 0 0;
+    color: #fff;
+  }
+  .modal-close{
+    position: absolute; top: 18px; right: 18px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    display: grid; place-items: center;
+    transition: background .25s var(--ease);
+    z-index: 2;
+  }
+  .modal-close:hover{ background: rgba(255,255,255,0.18); }
+  .modal-body{
+    padding: 28px 32px;
+    overflow-y: auto;
+  }
+  .modal-body > p{
+    color: var(--ink-2);
+    font-size: 15.5px;
+    line-height: 1.65;
+    margin: 0 0 24px;
+  }
+  .modal-features{
+    list-style: none; padding: 0; margin: 0 0 24px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-features li{
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .modal-features svg{
+    color: var(--gold-2);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .modal-stats{
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    padding: 18px;
+    background: var(--bg);
+    border-radius: 14px;
+    margin-bottom: 24px;
+  }
+  .modal-stat-n{
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .modal-stat-n em{ color: var(--gold-2); font-style: normal; }
+  .modal-stat-l{
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .modal-footer{
+    padding: 0 32px 28px;
+    display: flex; gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-price strong{
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    color: var(--navy);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .modal-price span{
+    display: block; font-size: 12px; color: var(--muted);
+  }
+
+  /* ============ TOAST ============ */
+  .toast{
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all .35s var(--ease);
+    border: 1px solid rgba(200,168,75,0.3);
+  }
+  .toast.show{
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast svg{ color: var(--gold); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1024px){
+    .hero-inner{ grid-template-columns: 1fr; gap: 56px; }
+    .hero-art{ max-width: 460px; margin: 0 auto; }
+    .course-grid{ grid-template-columns: repeat(2, 1fr); }
+    .mentor-grid{ grid-template-columns: 1fr; gap: 48px; }
+    .footer-grid{ grid-template-columns: 1fr 1fr; gap: 40px; }
+    .asesoria-card{
+      grid-template-columns: 1fr;
+      text-align: left;
+      padding: 48px 36px;
+    }
+    .nav-links{ display: none; }
+  }
+  @media (max-width: 640px){
+    .container{ padding: 0 22px; }
+    .hero{ padding: 130px 0 80px; }
+    .hero-stats{ gap: 24px; flex-wrap: wrap; }
+    .section{ padding: 80px 0; }
+    .course-grid{ grid-template-columns: 1fr; }
+    .footer-grid{ grid-template-columns: 1fr; gap: 36px; }
+    .footer-bottom{ flex-direction: column; gap: 14px; text-align: center; }
+    .asesoria-card{ padding: 36px 24px; }
+    .mentor-creds{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ============= ICONS ============= */
+const Icon = {
+  Arrow: ({size=14}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+    </svg>
+  ),
+  Play: ({size=12}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+  ),
+  Check: ({size=16}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  ),
+  Close: ({size=18}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  ),
+  Clock: ({size=14}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </svg>
+  ),
+  Module: ({size=14}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+    </svg>
+  ),
+  Coin: ({size=28}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5 1-2.5 2s1 1.5 2.5 2 2.5 1 2.5 2.5-1 2-2.5 2c-1.5 0-2.5-.5-3-1.5"/>
+      <line x1="12" y1="6.5" x2="12" y2="8"/>
+      <line x1="12" y1="16" x2="12" y2="17.5"/>
+    </svg>
+  ),
+  Building: ({size=28}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 21V8l8-5 8 5v13"/>
+      <line x1="3" y1="21" x2="21" y2="21"/>
+      <rect x="7" y="11" width="3" height="3"/>
+      <rect x="12" y="11" width="3" height="3"/>
+      <rect x="7" y="16" width="3" height="5"/>
+      <rect x="12" y="16" width="3" height="5"/>
+    </svg>
+  ),
+  Shield: ({size=28}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/>
+      <path d="M8.5 12l2.5 2.5L15.5 10"/>
+    </svg>
+  ),
+  Sparkle: ({size=28}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2v4M12 18v4M4 12H2M22 12h-2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4l1.4-1.4M17 7l1.4-1.4"/>
+      <circle cx="12" cy="12" r="3.5"/>
+    </svg>
+  ),
+  Chat: ({size=44}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  ),
+  Mail: ({size=16}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/>
+    </svg>
+  ),
+  Phone: ({size=16}) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </svg>
+  ),
+  Facebook: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  ),
+  Instagram: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+    </svg>
+  ),
+  LinkedIn: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.25 6.5 1.75 1.75 0 0 1 6.5 8.25zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+  ),
+  WhatsApp: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1s-.5-.1-.7.2c-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3zM12 2A10 10 0 0 0 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3a8.4 8.4 0 0 1 13.4-10A8.4 8.4 0 0 1 12 20.3z"/></svg>
+  ),
+};
+
+/* ============= DATA ============= */
+const COURSES = [
+  {
+    id: 'inv',
+    cat: 'Nivel Principiante',
+    title: 'Inversiones para Principiantes',
+    desc: 'Comienza tu viaje con fundamentos sólidos, análisis de mercado y gestión inteligente de riesgos.',
+    icon: <Icon.Coin/>,
+    duration: '8 semanas',
+    modules: '24 módulos',
+    long: 'Construye una base inquebrantable en inversiones. Desde renta fija hasta bolsa, ETFs y diversificación de portafolio — aprenderás a leer el mercado y a tomar decisiones con criterio, no con emociones.',
+    bullets: [
+      'Fundamentos de renta variable, renta fija y ETFs',
+      'Análisis técnico y fundamental aplicado',
+      'Construcción de tu primer portafolio diversificado',
+      'Gestión de riesgo y psicología del inversor',
+    ],
+    stats: [
+      { n: '24', l: 'Módulos' },
+      { n: '8', l: 'Semanas' },
+      { n: '40+', l: 'Recursos' },
+    ],
+    price: 'Desde $297 USD',
+    pricesub: 'Acceso de por vida + comunidad',
+  },
+  {
+    id: 'bra',
+    cat: 'Mercados internacionales',
+    title: 'Bienes Raíces Globales',
+    desc: 'Accede a oportunidades inmobiliarias internacionales y transforma tu patrimonio con visión global.',
+    icon: <Icon.Building/>,
+    duration: '10 semanas',
+    modules: '32 módulos',
+    long: 'Explora cómo el capital internacional construye patrimonio a través del real estate. Identifica mercados, estructura inversiones transfronterizas y aprende los marcos legales y fiscales clave.',
+    bullets: [
+      'Mercados emergentes y consolidados: dónde y por qué',
+      'Estructuración legal y fiscal internacional',
+      'Análisis de yields, apalancamiento y plusvalía',
+      'Casos reales de inversión en EE.UU., LATAM y Europa',
+    ],
+    stats: [
+      { n: '32', l: 'Módulos' },
+      { n: '10', l: 'Semanas' },
+      { n: '6', l: 'Mercados' },
+    ],
+    price: 'Desde $497 USD',
+    pricesub: 'Incluye plantillas de due diligence',
+  },
+  {
+    id: 'pat',
+    cat: 'Nivel Avanzado',
+    title: 'Estrategias de Patrimonio',
+    desc: 'Estrategias avanzadas de preservación, sucesión y crecimiento patrimonial multi-generacional.',
+    icon: <Icon.Shield/>,
+    duration: '12 semanas',
+    modules: '36 módulos',
+    long: 'El siguiente nivel: cómo la gente que sabe protege, hace crecer y transmite patrimonio. Estructuras, jurisdicciones, instrumentos sofisticados y la mentalidad detrás de cada decisión.',
+    bullets: [
+      'Family offices y estructuras patrimoniales',
+      'Protección de activos y planificación sucesoria',
+      'Instrumentos: trusts, fundaciones, holdings',
+      'Optimización fiscal legal e internacional',
+    ],
+    stats: [
+      { n: '36', l: 'Módulos' },
+      { n: '12', l: 'Semanas' },
+      { n: '1-a-1', l: 'Coaching' },
+    ],
+    price: 'Desde $897 USD',
+    pricesub: 'Incluye 2 sesiones privadas',
+  },
+  {
+    id: 'rep',
+    cat: 'Marca personal',
+    title: 'Evolución de la Reputación',
+    desc: 'Optimiza tu marca personal para asegurar oportunidades y relaciones financieras de alto nivel.',
+    icon: <Icon.Sparkle/>,
+    duration: '6 semanas',
+    modules: '18 módulos',
+    long: 'Tu reputación es tu activo más valioso. Aprende a construirla, comunicarla y monetizarla en círculos donde se mueve capital serio. Networking, presencia digital y posicionamiento estratégico.',
+    bullets: [
+      'Posicionamiento estratégico y narrativa personal',
+      'Networking de alto nivel y círculos de capital',
+      'Presencia digital coherente y profesional',
+      'Manejo de medios y comunicación pública',
+    ],
+    stats: [
+      { n: '18', l: 'Módulos' },
+      { n: '6', l: 'Semanas' },
+      { n: '12', l: 'Plantillas' },
+    ],
+    price: 'Desde $397 USD',
+    pricesub: 'Auditoría de marca incluida',
+  },
+];
+
+const WHATSAPP_URL = 'https://wa.me/14362378730?text=Hola%20Hamilsohn%2C%20quiero%20agendar%20una%20asesor%C3%ADa%20personalizada.';
+
+/* ============= COMPONENTS ============= */
+function Navbar({ active }){
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const links = [
+    { id: 'home', label: 'Inicio' },
+    { id: 'finanzas', label: 'Finanzas' },
+    { id: 'negocios', label: 'Negocios' },
+    { id: 'nosotros', label: 'Nosotros' },
+    { id: 'asesoria', label: 'Asesoría' },
+  ];
+
+  const handleClick = (e, id) => {
+    e.preventDefault();
+    const map = { home: 'top', finanzas: 'courses', negocios: 'courses', nosotros: 'mentor', asesoria: 'asesoria' };
+    const target = document.getElementById(map[id]);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  return (
+    <header className={"nav " + (scrolled ? 'is-scrolled' : '')}>
+      <div className="container nav-inner">
+        <a href="#top" className="brand" onClick={(e)=>handleClick(e,'home')}>
+          <div className="brand-mark"><span>H</span></div>
+          Hamilsohn
+        </a>
+        <nav>
+          <ul className="nav-links">
+            {links.map(l => (
+              <li key={l.id}>
+                <a href="#" className={"nav-link " + (active === l.id ? 'is-active' : '')} onClick={(e)=>handleClick(e,l.id)}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function Hero({ onCTA }){
+  return (
+    <section className="hero" id="top">
+      <div className="hero-grid-bg"/>
+      <div className="container hero-inner">
+        <div>
+          <div className="eyebrow">
+            <span className="eyebrow-dot"/>
+            Plataforma · Cohorte 2026 abierta
+          </div>
+          <h1 className="hero-title">
+            Domina tu Futuro Financiero con <em>Cursos Digitales</em> Prácticos
+          </h1>
+          <p className="hero-sub">
+            Accede a la experiencia global de Hamilsohn y transforma tu patrimonio. Herramientas, marcos y casos reales — no teoría de salón.
+          </p>
+          <div className="hero-ctas">
+            <button className="btn btn-gold" onClick={onCTA}>
+              Ver Cursos Estrella
+              <span className="btn-arrow"><Icon.Arrow size={12}/></span>
+            </button>
+            <button className="btn btn-ghost" onClick={onCTA}>
+              <Icon.Play/> Ver demo
+            </button>
+          </div>
+          <div className="hero-stats">
+            <div>
+              <div className="stat-num">12k+</div>
+              <div className="stat-label">Estudiantes globales</div>
+            </div>
+            <div>
+              <div className="stat-num">15+</div>
+              <div className="stat-label">Años de experiencia</div>
+            </div>
+            <div>
+              <div className="stat-num">4.9</div>
+              <div className="stat-label">Calificación promedio</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-art">
+          <div className="hero-art-orb"/>
+          <div className="hero-art-card main">
+            <div className="ha-row">
+              <span className="ha-tag">Portafolio · Vivo</span>
+              <span className="ha-dot"/>
+            </div>
+            <div className="ha-title">Patrimonio Global</div>
+            <div className="ha-sub">YTD · +18.4% · Diversificado</div>
+            <div className="ha-chart">
+              <svg viewBox="0 0 300 110" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stopColor="#C8A84B" stopOpacity="0.45"/>
+                    <stop offset="100%" stopColor="#C8A84B" stopOpacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,80 C30,75 50,68 70,60 C95,50 120,55 145,40 C170,25 200,30 225,22 C255,12 275,18 300,8 L300,110 L0,110 Z" fill="url(#g1)"/>
+                <path d="M0,80 C30,75 50,68 70,60 C95,50 120,55 145,40 C170,25 200,30 225,22 C255,12 275,18 300,8" fill="none" stroke="#C8A84B" strokeWidth="2"/>
+                <circle cx="225" cy="22" r="4" fill="#C8A84B"/>
+                <circle cx="225" cy="22" r="9" fill="none" stroke="#C8A84B" strokeOpacity="0.4" strokeWidth="1"/>
+              </svg>
+            </div>
+            <div className="ha-figures">
+              <div className="ha-fig"><div className="ha-fig-n">42%</div><div className="ha-fig-l">Equity</div></div>
+              <div className="ha-fig"><div className="ha-fig-n">28%</div><div className="ha-fig-l">Real Estate</div></div>
+              <div className="ha-fig"><div className="ha-fig-n">30%</div><div className="ha-fig-l">Fixed</div></div>
+            </div>
+          </div>
+          <div className="hero-art-card kpi">
+            <div className="kpi-circle">$</div>
+            <div className="kpi-text">
+              <strong>Próxima sesión</strong>
+              <span>Estrategia internacional · Mar 14</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CourseCard({ course, idx, onOpen }){
+  return (
+    <article className="course-card">
+      <div className="course-top">
+        <div className="course-num">0{idx+1}</div>
+        <div className="course-icon">{course.icon}</div>
+        <div className="course-cat">{course.cat}</div>
+      </div>
+      <div className="course-body">
+        <h3 className="course-title">{course.title}</h3>
+        <p className="course-desc">{course.desc}</p>
+        <div className="course-meta">
+          <span><Icon.Clock/> {course.duration}</span>
+          <span><Icon.Module/> {course.modules}</span>
+        </div>
+        <button className="btn-saber" onClick={()=>onOpen(course)}>
+          Saber Más <Icon.Arrow size={12}/>
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function CoursesSection({ onOpenCourse }){
+  return (
+    <section className="section courses" id="courses">
+      <div className="container">
+        <div className="section-head">
+          <div className="section-eyebrow">Programa formativo</div>
+          <h2 className="section-title">Nuestros Cursos Digitales Destacados</h2>
+          <p className="section-sub">
+            Cuatro programas diseñados para llevarte de los fundamentos a estrategias de élite, a tu ritmo y con casos reales.
+          </p>
+        </div>
+        <div className="course-grid">
+          {COURSES.map((c, i) => (
+            <CourseCard key={c.id} course={c} idx={i} onOpen={onOpenCourse}/>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MentorSection(){
+  return (
+    <section className="section mentor" id="mentor">
+      <div className="container">
+        <div className="mentor-grid">
+          <div className="mentor-photo">
+            <div className="mentor-photo-placeholder">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="9" r="3.5"/>
+                <path d="M5 20.5c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/>
+              </svg>
+              <div>RETRATO · HAMILSOHN</div>
+              <div style={{marginTop:6, opacity:.6}}>1080 × 1350</div>
+            </div>
+            <div className="mentor-photo-tag">
+              <span className="dot"/> Mentor principal
+            </div>
+            <div className="mentor-card-overlay">
+              <div>
+                <strong>Hamilsohn</strong>
+                <span>Estratega financiero global</span>
+              </div>
+              <div className="mentor-signature">H.</div>
+            </div>
+          </div>
+
+          <div className="mentor-content">
+            <div className="section-eyebrow">Conoce al mentor</div>
+            <h2 className="section-title">Conoce a tu Mentor: Hamilsohn</h2>
+            <div className="mentor-bio">
+              <p>
+                Con más de 15 años de experiencia en mercados globales, Hamilsohn te guía hacia la verdadera libertad financiera. Su trayectoria abarca operaciones en bolsa, inversión inmobiliaria internacional y estructuración patrimonial para clientes en tres continentes.
+              </p>
+              <p>
+                Su enfoque práctico e internacional te permitirá navegar la complejidad del panorama de inversiones global con confianza — sin jerga innecesaria, con marcos accionables que ya han sido probados en condiciones reales de mercado.
+              </p>
+              <p>
+                Visión y estrategia unidas para tu crecimiento sostenido.
+              </p>
+            </div>
+            <div className="mentor-creds">
+              <div>
+                <div className="cred-num">15<em>+</em></div>
+                <div className="cred-label">Años en mercados internacionales</div>
+              </div>
+              <div>
+                <div className="cred-num">$200M<em>+</em></div>
+                <div className="cred-label">En activos asesorados</div>
+              </div>
+              <div>
+                <div className="cred-num">3</div>
+                <div className="cred-label">Continentes de operación</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AsesoriaSection({ onWA }){
+  return (
+    <section className="asesoria" id="asesoria">
+      <div className="container">
+        <div className="asesoria-card">
+          <div className="asesoria-icon"><Icon.Chat/></div>
+          <div className="asesoria-text">
+            <div className="section-eyebrow">Trabajo directo</div>
+            <h2>Asesoría Personalizada 1-a-1</h2>
+            <p>
+              Lleva tu patrimonio al siguiente nivel con sesiones privadas adaptadas a tu situación, objetivos y horizonte. Cupos limitados cada mes.
+            </p>
+          </div>
+          <div className="asesoria-cta">
+            <a className="btn-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={onWA}>
+              <Icon.WhatsApp/> Agendar Asesoría
+              <Icon.Arrow size={14}/>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer(){
+  const quickLinks = [
+    { label: 'Inicio', target: 'top' },
+    { label: 'Cursos', target: 'courses' },
+    { label: 'Nosotros', target: 'mentor' },
+    { label: 'Asesoría', target: 'asesoria' },
+    { label: 'FAQ', target: 'asesoria' },
+  ];
+  const handle = (e, id) => {
+    e.preventDefault();
+    const t = document.getElementById(id);
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <div className="brand">
+              <div className="brand-mark"><span>H</span></div>
+              Hamilsohn
+            </div>
+            <p>Plataforma de formación en finanzas, inversiones y estrategia patrimonial. Marcos accionables, casos reales y mentoría con experiencia global.</p>
+            <div className="footer-social">
+              <a className="social-btn" href="#" aria-label="Facebook"><Icon.Facebook/></a>
+              <a className="social-btn" href="#" aria-label="Instagram"><Icon.Instagram/></a>
+              <a className="social-btn" href="#" aria-label="LinkedIn"><Icon.LinkedIn/></a>
+            </div>
+          </div>
+
+          <div className="footer-col">
+            <h4>Enlaces rápidos</h4>
+            <ul>
+              {quickLinks.map(l => (
+                <li key={l.label}><a href="#" onClick={(e)=>handle(e,l.target)}>{l.label}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Programas</h4>
+            <ul>
+              <li><a href="#" onClick={(e)=>handle(e,'courses')}>Inversiones</a></li>
+              <li><a href="#" onClick={(e)=>handle(e,'courses')}>Bienes Raíces</a></li>
+              <li><a href="#" onClick={(e)=>handle(e,'courses')}>Patrimonio</a></li>
+              <li><a href="#" onClick={(e)=>handle(e,'courses')}>Reputación</a></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Contacto</h4>
+            <ul>
+              <li>
+                <div className="footer-contact-item">
+                  <Icon.Mail/> <span>email@hamilsohn.com</span>
+                </div>
+              </li>
+              <li>
+                <div className="footer-contact-item">
+                  <Icon.Phone/> <span>(436) 237-8730</span>
+                </div>
+              </li>
+              <li>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{marginTop:8, display:'inline-flex', alignItems:'center', gap:8, color:'var(--gold)'}}>
+                  WhatsApp directo <Icon.Arrow size={12}/>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <div>© 2026 Hamilsohn. Todos los derechos reservados.</div>
+          <div className="footer-legal">
+            <a href="#">Privacidad</a>
+            <a href="#">Términos</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function CourseModal({ course, onClose }){
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [onClose]);
+
+  if (!course) return null;
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal" onClick={(e)=>e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose} aria-label="Cerrar"><Icon.Close/></button>
+        <div className="modal-head">
+          <div className="modal-icon">{course.icon}</div>
+          <div className="modal-head-text">
+            <div className="modal-cat">{course.cat}</div>
+            <h3 className="modal-title">{course.title}</h3>
+          </div>
+        </div>
+        <div className="modal-body">
+          <p>{course.long}</p>
+          <div className="modal-stats">
+            {course.stats.map((s,i) => (
+              <div key={i}>
+                <div className="modal-stat-n">{s.n}</div>
+                <div className="modal-stat-l">{s.l}</div>
+              </div>
+            ))}
+          </div>
+          <ul className="modal-features">
+            {course.bullets.map((b,i) => (
+              <li key={i}><Icon.Check/> <span>{b}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div className="modal-footer">
+          <div className="modal-price">
+            <strong>{course.price}</strong>
+            <span>{course.pricesub}</span>
+          </div>
+          <a className="btn btn-gold" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            Inscribirme <Icon.Arrow size={12}/>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Toast({ message, show }){
+  return (
+    <div className={"toast " + (show ? 'show' : '')}>
+      <Icon.Check size={16}/>
+      {message}
+    </div>
+  );
+}
+
+/* ============= APP ============= */
+function App(){
+  const [openCourse, setOpenCourse] = useState(null);
+  const [active, setActive] = useState('home');
+  const [toast, setToast] = useState({ show: false, msg: '' });
+
+  // Smooth scroll to courses
+  const scrollToCourses = () => {
+    const el = document.getElementById('courses');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // Section observer
+  useEffect(() => {
+    const sections = [
+      { id: 'top', key: 'home' },
+      { id: 'courses', key: 'finanzas' },
+      { id: 'mentor', key: 'nosotros' },
+      { id: 'asesoria', key: 'asesoria' },
+    ];
+    const onScroll = () => {
+      const y = window.scrollY + window.innerHeight * 0.3;
+      let curr = 'home';
+      for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (el && el.offsetTop <= y) curr = s.key;
+      }
+      setActive(curr);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const showToast = (msg) => {
+    setToast({ show: true, msg });
+    setTimeout(() => setToast(t => ({ ...t, show: false })), 2600);
+  };
+
+  const handleWA = () => {
+    showToast('Abriendo WhatsApp · Hamilsohn');
+  };
+
+  return (
+    <>
+      <Navbar active={active}/>
+      <main>
+        <Hero onCTA={scrollToCourses}/>
+        <CoursesSection onOpenCourse={setOpenCourse}/>
+        <MentorSection/>
+        <AsesoriaSection onWA={handleWA}/>
+      </main>
+      <Footer/>
+      {openCourse && <CourseModal course={openCourse} onClose={()=>setOpenCourse(null)}/>}
+      <Toast message={toast.msg} show={toast.show}/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

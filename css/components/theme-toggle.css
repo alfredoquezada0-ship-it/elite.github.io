@@ -1,0 +1,43 @@
+/* ============================================================
+   COMPONENT — Theme toggle button
+   ============================================================ */
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.theme-toggle:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 12px var(--gold-dim);
+}
+
+/* Sun and moon icons — only one visible at a time */
+.theme-toggle__moon,
+.theme-toggle__sun {
+  position: absolute;
+  transition: opacity 0.2s ease, transform 0.3s ease;
+}
+
+.theme-toggle {
+  position: relative;
+}
+
+/* Dark mode (default): show moon */
+.theme-toggle__moon { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-toggle__sun  { opacity: 0; transform: rotate(90deg) scale(0.7); }
+
+/* Light mode: swap icons */
+[data-theme="light"] .theme-toggle__moon { opacity: 0; transform: rotate(-90deg) scale(0.7); }
+[data-theme="light"] .theme-toggle__sun  { opacity: 1; transform: rotate(0deg) scale(1); }

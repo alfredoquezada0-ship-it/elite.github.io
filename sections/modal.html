@@ -1,0 +1,29 @@
+<!-- ============================================================
+     SECTION PARTIAL — Course Detail Modal
+     Content is injected dynamically by js/modules/modal.js.
+     The overlay and shell live here; inner HTML is built from
+     js/data/courses.js so you never need to touch this file
+     when adding or editing a course.
+     ============================================================ -->
+
+<div
+  class="modal-overlay"
+  id="js-modal-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="js-modal-title"
+  aria-hidden="true"
+>
+  <div class="modal">
+
+    <button
+      class="modal__close"
+      onclick="closeModal()"
+      aria-label="Cerrar"
+    >✕</button>
+
+    <!-- js/modules/modal.js writes into this element -->
+    <div id="js-modal-body"></div>
+
+  </div>
+</div>

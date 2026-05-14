@@ -1,0 +1,175 @@
+/* ============================================================
+   DECORATIONS — Financial-themed SVG & CSS background patterns
+   Each section gets a unique, thematic background layer.
+   All visuals are pure CSS/SVG — zero external image requests.
+   ============================================================ */
+
+/* ── 1. HERO: Rising market chart + ticker tape ─────────────── */
+
+/* Animated rising line chart across the full hero background */
+.hero__chart {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* Floating ticker labels */
+.hero__ticker {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 24px;
+  pointer-events: none;
+  opacity: 0.35;
+  white-space: nowrap;
+}
+
+.hero__ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.hero__ticker-item--up   { color: #22c55e; }
+.hero__ticker-item--down { color: #ef4444; }
+
+.hero__ticker-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ── 2. COURSES: Hexagon grid pattern ───────────────────────── */
+
+.courses {
+  position: relative;
+  overflow: hidden;
+}
+
+.courses::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32L28 66zm0-4l24-14V22L28 6 4 22v26l24 14z' fill='none' stroke='%23C9A84C' stroke-width='0.4' stroke-opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+  pointer-events: none;
+}
+
+/* ── 3. SOCIAL PROOF: Circuit board lines ───────────────────── */
+
+.social-proof {
+  position: relative;
+  overflow: hidden;
+}
+
+.social-proof::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M10 10h30v30H10zM60 10h30v30H60zM10 60h30v30H10zM60 60h30v30H60z' fill='none' stroke='%23C9A84C' stroke-width='0.3' stroke-opacity='0.06'/%3E%3Cpath d='M40 25h20M25 40v20M75 40v20M40 75h20' stroke='%23C9A84C' stroke-width='0.5' stroke-opacity='0.08'/%3E%3Ccircle cx='40' cy='25' r='2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='60' cy='25' r='2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='25' cy='40' r='2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='25' cy='60' r='2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='75' cy='40' r='2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='75' cy='60' r='2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='40' cy='75' r='2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='60' cy='75' r='2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3C/svg%3E");
+  background-size: 100px 100px;
+  pointer-events: none;
+}
+
+/* ── 4. MENTOR: World map dot pattern ───────────────────────── */
+
+.mentor {
+  position: relative;
+  overflow: hidden;
+}
+
+.mentor::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='10' cy='10' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='30' cy='10' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='50' cy='10' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='70' cy='10' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='20' cy='30' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='40' cy='30' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='60' cy='30' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='10' cy='50' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='30' cy='50' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='50' cy='50' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='70' cy='50' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='20' cy='70' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='40' cy='70' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3Ccircle cx='60' cy='70' r='1.2' fill='%23C9A84C' fill-opacity='0.12'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ── 5. ASESORIA: Diagonal lines + gold shimmer ─────────────── */
+
+.asesoria {
+  position: relative;
+  overflow: hidden;
+}
+
+.asesoria::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 60L60 0M-10 10L10 -10M50 70L70 50' stroke='%23C9A84C' stroke-width='0.5' stroke-opacity='0.07'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Gold radial glow behind CTA button */
+.asesoria::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── 6. FOOTER: Subtle dot field ────────────────────────────── */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.4;
+}
+
+/* ── 7. Section accent bars (gold top-border glow) ──────────── */
+
+.section--alt::before,
+.section--dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25), transparent);
+  pointer-events: none;
+}
+
+.section--alt,
+.section--dark {
+  position: relative;
+}
+
+/* ── Light mode overrides ────────────────────────────────────── */
+[data-theme="light"] .courses::before      { opacity: 0.5; }
+[data-theme="light"] .social-proof::before { opacity: 0.4; }
+[data-theme="light"] .mentor::after        { opacity: 0.3; }
+[data-theme="light"] .asesoria::before     { opacity: 0.4; }

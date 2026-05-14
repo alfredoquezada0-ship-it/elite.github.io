@@ -1,0 +1,163 @@
+/* ============================================================
+   COMPONENT — Navbar
+   ============================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  padding: 22px 0;
+  transition: padding var(--transition), background var(--transition);
+}
+
+.navbar.scrolled {
+  padding: 13px 0;
+  background: rgba(10, 15, 30, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Inner row */
+.navbar__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--section-pad-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo — supports both image and text fallback */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.navbar__logo span { color: var(--gold); }
+
+.navbar__logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Desktop links */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.navbar__links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  position: relative;
+  transition: color var(--transition);
+}
+
+/* Gold underline indicator */
+.navbar__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width var(--transition);
+}
+
+.navbar__links a:hover,
+.navbar__links a.is-active {
+  color: var(--text-primary);
+}
+
+.navbar__links a:hover::after,
+.navbar__links a.is-active::after {
+  width: 100%;
+}
+
+/* CTA pill — overrides link defaults */
+.navbar__cta {
+  background: var(--gold) !important;
+  color: #0A0F1E !important;
+  font-weight: 700 !important;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), box-shadow var(--transition) !important;
+}
+
+.navbar__cta::after { display: none !important; }
+
+.navbar__cta:hover {
+  background: #d4b060 !important;
+  box-shadow: 0 0 22px var(--gold-glow);
+}
+
+/* Right-side controls group (toggle + hamburger) */
+.navbar__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Hamburger — hidden on desktop */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all var(--transition);
+}
+
+/* Mobile drawer */
+.navbar__mobile {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: var(--bg-primary);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+.navbar__mobile.is-open { display: flex; }
+
+.navbar__mobile a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: color var(--transition);
+}
+
+.navbar__mobile a:hover { color: var(--gold); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar__links     { display: none; }
+  .navbar__hamburger { display: flex; }
+  /* theme toggle stays visible at all breakpoints — no override needed */
+}

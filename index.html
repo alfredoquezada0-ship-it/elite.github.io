@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hamilsohn — Educación financiera de élite para el mundo hispanohablante. Cursos de inversiones, bienes raíces globales y estrategias de patrimonio." />
+  <title>Hamilsohn — Educación Financiera de Élite</title>
+
+  <!-- Prevents flash of wrong theme before CSS loads -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('hamilsohn-theme');
+      const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', saved || preferred);
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- ── Decorations ──────────────────────────────────────────── -->
+  <link rel="stylesheet" href="css/decorations.css" />
+
+  <!-- ── Base layer ─────────────────────────────────────────── -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+
+  <!-- ── Components ────────────────────────────────────────── -->
+  <link rel="stylesheet" href="css/components/navbar.css" />
+  <link rel="stylesheet" href="css/components/buttons.css" />
+  <link rel="stylesheet" href="css/components/cards.css" />
+  <link rel="stylesheet" href="css/components/modal.css" />
+  <link rel="stylesheet" href="css/components/theme-toggle.css" />
+
+  <!-- ── Themes ────────────────────────────────────────────── -->
+  <link rel="stylesheet" href="css/themes/light.css" />
+
+  <!-- ── Sections ──────────────────────────────────────────── -->
+  <link rel="stylesheet" href="css/sections/hero.css" />
+  <link rel="stylesheet" href="css/sections/courses.css" />
+  <link rel="stylesheet" href="css/sections/mentor.css" />
+  <link rel="stylesheet" href="css/sections/social-proof.css" />
+  <link rel="stylesheet" href="css/sections/youtube.css" />
+  <link rel="stylesheet" href="css/sections/asesoria.css" />
+  <link rel="stylesheet" href="css/sections/footer.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="navbar__inner">
+
+      <a href="#inicio" class="navbar__logo" aria-label="Hamilsohn — Inicio">
+        <img
+          src="assets/images/logo.png"
+          alt="Hamilsohn"
+          class="navbar__logo-img"
+          onerror="this.outerHTML='hamil<span>sohn</span>'"
+        />
+      </a>
+
+      <ul class="navbar__links" role="list">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#cursos">Cursos</a></li>
+        <li><a href="#mentor">Mentor</a></li>
+        <li><a href="#asesoria">Asesoría</a></li>
+        <li>
+          <a
+            href="https://wa.me/18499253244?text=Hola%20Hamilsohn%2C%20estoy%20interesado%20en%20agendar%20una%20asesor%C3%ADa"
+            target="_blank"
+            rel="noopener"
+            class="navbar__cta"
+          >Agendar Asesoría</a>
+        </li>
+      </ul>
+
+      <div class="navbar__controls">
+        <button class="theme-toggle" id="js-theme-toggle" aria-label="Cambiar a modo claro">
+          <svg class="theme-toggle__moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <svg class="theme-toggle__sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <button class="navbar__hamburger" id="js-hamburger" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="navbar__mobile" id="js-mobile-menu" role="dialog" aria-modal="true" aria-label="Menú móvil">
+    <a href="#inicio"   onclick="closeMobileMenu()">Inicio</a>
+    <a href="#cursos"   onclick="closeMobileMenu()">Cursos</a>
+    <a href="#mentor"   onclick="closeMobileMenu()">Mentor</a>
+    <a href="#asesoria" onclick="closeMobileMenu()">Asesoría</a>
+    <a
+      href="https://wa.me/18499253244?text=Hola%20Hamilsohn%2C%20estoy%20interesado%20en%20agendar%20una%20asesor%C3%ADa"
+      target="_blank"
+      rel="noopener"
+      style="color: var(--gold);"
+      onclick="closeMobileMenu()"
+    >Agendar Asesoría</a>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════════════ -->
+  <section class="hero" id="inicio" aria-label="Inicio">
+
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <div class="hero__orb hero__orb--3"></div>
+      <div class="hero__grid"></div>
+
+      <!-- Rising market chart — decorative SVG -->
+      <svg class="hero__chart" viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Candlestick bars -->
+        <rect x="60"  y="320" width="8" height="40"  fill="#C9A84C"/>
+        <rect x="100" y="300" width="8" height="60"  fill="#C9A84C"/>
+        <rect x="140" y="280" width="8" height="50"  fill="#C9A84C"/>
+        <rect x="180" y="310" width="8" height="30"  fill="#ef4444" opacity=".7"/>
+        <rect x="220" y="270" width="8" height="55"  fill="#C9A84C"/>
+        <rect x="260" y="250" width="8" height="60"  fill="#C9A84C"/>
+        <rect x="300" y="265" width="8" height="30"  fill="#ef4444" opacity=".7"/>
+        <rect x="340" y="230" width="8" height="55"  fill="#C9A84C"/>
+        <rect x="380" y="200" width="8" height="60"  fill="#C9A84C"/>
+        <rect x="420" y="215" width="8" height="25"  fill="#ef4444" opacity=".7"/>
+        <rect x="460" y="185" width="8" height="50"  fill="#C9A84C"/>
+        <rect x="500" y="160" width="8" height="55"  fill="#C9A84C"/>
+        <rect x="540" y="175" width="8" height="30"  fill="#ef4444" opacity=".7"/>
+        <rect x="580" y="140" width="8" height="60"  fill="#C9A84C"/>
+        <rect x="620" y="120" width="8" height="50"  fill="#C9A84C"/>
+        <rect x="660" y="135" width="8" height="25"  fill="#ef4444" opacity=".7"/>
+        <rect x="700" y="100" width="8" height="55"  fill="#C9A84C"/>
+        <rect x="740" y="80"  width="8" height="50"  fill="#C9A84C"/>
+        <rect x="780" y="90"  width="8" height="25"  fill="#ef4444" opacity=".7"/>
+        <rect x="820" y="65"  width="8" height="50"  fill="#C9A84C"/>
+        <rect x="860" y="50"  width="8" height="45"  fill="#C9A84C"/>
+        <!-- Wick lines -->
+        <line x1="64"  y1="310" x2="64"  y2="375" stroke="#C9A84C" stroke-width="1.5"/>
+        <line x1="104" y1="288" x2="104" y2="375" stroke="#C9A84C" stroke-width="1.5"/>
+        <line x1="264" y1="238" x2="264" y2="320" stroke="#C9A84C" stroke-width="1.5"/>
+        <line x1="464" y1="170" x2="464" y2="245" stroke="#C9A84C" stroke-width="1.5"/>
+        <line x1="744" y1="65"  x2="744" y2="140" stroke="#C9A84C" stroke-width="1.5"/>
+        <!-- Main trend line -->
+        <polyline
+          points="0,370 80,340 160,300 240,280 320,255 400,220 480,190 560,160 640,130 720,100 800,75 900,50 1000,38 1100,28 1200,20 1340,10 1440,5"
+          fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Area fill under line -->
+        <polygon
+          points="0,400 0,370 80,340 160,300 240,280 320,255 400,220 480,190 560,160 640,130 720,100 800,75 900,50 1000,38 1100,28 1200,20 1340,10 1440,5 1440,400"
+          fill="url(#chartGradient)"/>
+        <defs>
+          <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#C9A84C" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Market ticker strip -->
+      <div class="hero__ticker">
+        <span class="hero__ticker-item hero__ticker-item--up"><span class="hero__ticker-dot"></span>S&amp;P500 +1.24%</span>
+        <span class="hero__ticker-item hero__ticker-item--up"><span class="hero__ticker-dot"></span>NASDAQ +0.87%</span>
+        <span class="hero__ticker-item hero__ticker-item--down"><span class="hero__ticker-dot"></span>BTC −0.43%</span>
+        <span class="hero__ticker-item hero__ticker-item--up"><span class="hero__ticker-dot"></span>GOLD +0.61%</span>
+        <span class="hero__ticker-item hero__ticker-item--up"><span class="hero__ticker-dot"></span>RE Index +2.1%</span>
+      </div>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__split">
+
+        <!-- Left: copy -->
+        <div class="hero__copy">
+          <div class="hero__badge anim-hero-1">Educación financiera de élite</div>
+
+          <h1 class="hero__headline anim-hero-2">
+            Construye tu <em>patrimonio</em> con estrategia y claridad
+          </h1>
+
+          <p class="hero__subheadline anim-hero-3">
+            Aprende a invertir, proteger y multiplicar tu dinero con metodologías
+            probadas — diseñadas para el mundo hispanohablante.
+          </p>
+
+          <div class="hero__actions anim-hero-4">
+            <a href="#cursos" class="btn btn--primary">
+              Ver Cursos
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#mentor" class="btn btn--ghost">Conocer al Mentor</a>
+          </div>
+
+          <div class="hero__stats anim-hero-5" aria-label="Estadísticas">
+            <div class="hero__stat">
+              <div class="hero__stat-value">+<span>500</span></div>
+              <div class="hero__stat-label">Estudiantes activos</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat-value"><span>4</span></div>
+              <div class="hero__stat-label">Programas especializados</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat-value">+<span>15</span></div>
+              <div class="hero__stat-label">Años de experiencia</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Financial dashboard visual -->
+        <div class="hero__visual anim-hero-3">
+          <div class="hero__dashboard">
+
+            <!-- Mini chart -->
+            <div class="hero__dash-card hero__dash-card--chart">
+              <div class="hero__dash-label">Rendimiento del Portafolio</div>
+              <div class="hero__dash-value text-gold">+34.7%</div>
+              <svg viewBox="0 0 200 60" class="hero__dash-sparkline" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="0,60 0,48 20,42 40,38 60,44 80,30 100,22 120,18 140,12 160,8 180,4 200,2 200,60" fill="url(#sparkGrad)"/>
+                <polyline points="0,48 20,42 40,38 60,44 80,30 100,22 120,18 140,12 160,8 180,4 200,2" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <!-- Asset allocation -->
+            <div class="hero__dash-card hero__dash-card--assets">
+              <div class="hero__dash-label">Distribución de Activos</div>
+              <div class="hero__dash-alloc">
+                <div class="hero__dash-alloc-row">
+                  <span class="hero__dash-dot" style="background:#C9A84C"></span>
+                  <span>Bienes Raíces</span>
+                  <span class="text-gold">42%</span>
+                </div>
+                <div class="hero__dash-alloc-row">
+                  <span class="hero__dash-dot" style="background:#3b82f6"></span>
+                  <span>Renta Variable</span>
+                  <span style="color:#3b82f6">31%</span>
+                </div>
+                <div class="hero__dash-alloc-row">
+                  <span class="hero__dash-dot" style="background:#22c55e"></span>
+                  <span>Renta Fija</span>
+                  <span style="color:#22c55e">18%</span>
+                </div>
+                <div class="hero__dash-alloc-row">
+                  <span class="hero__dash-dot" style="background:#8892A4"></span>
+                  <span>Liquidez</span>
+                  <span>9%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live metrics row -->
+            <div class="hero__dash-metrics">
+              <div class="hero__dash-metric">
+                <div class="hero__dash-metric-val text-gold">RD$4M+</div>
+                <div class="hero__dash-metric-label">Generados por estudiantes</div>
+              </div>
+              <div class="hero__dash-metric">
+                <div class="hero__dash-metric-val" style="color:#22c55e">↑ 27%</div>
+                <div class="hero__dash-metric-label">Retorno promedio anual</div>
+              </div>
+            </div>
+
+            <!-- Float cards -->
+            <div class="hero__float-card hero__float-card--1">
+              <span class="hero__float-icon">📈</span>
+              <div>
+                <div class="hero__float-value">+500</div>
+                <div class="hero__float-label">Estudiantes</div>
+              </div>
+            </div>
+            <div class="hero__float-card hero__float-card--2">
+              <span class="hero__float-icon">🏆</span>
+              <div>
+                <div class="hero__float-value">15 años</div>
+                <div class="hero__float-label">Experiencia</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       CURSOS DESTACADOS
+  ════════════════════════════════════════════════════════ -->
+  <section class="section courses" id="cursos" aria-labelledby="cursos-heading">
+    <div class="container">
+
+      <p class="label fade-in">Programas de Formación</p>
+      <h2 class="headline fade-in" id="cursos-heading">Cursos Destacados</h2>
+      <p class="subtext fade-in">
+        Programas diseñados con metodología práctica para llevarte desde el
+        conocimiento hasta la acción financiera real.
+      </p>
+
+      <div class="courses__grid">
+
+        <article class="card fade-in" aria-label="Curso: Inversiones para Principiantes">
+          <div class="card__icon" aria-hidden="true">📈</div>
+          <p class="card__tag">Nivel Inicial</p>
+          <h3 class="card__title">Inversiones para Principiantes</h3>
+          <p class="card__desc">
+            Domina los fundamentos de la inversión: mercados, instrumentos,
+            riesgo y retorno. Construye tu primer portafolio con confianza.
+          </p>
+          <div class="card__footer">
+            <span class="card__meta">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="6" stroke="#8892A4" stroke-width="1.2"/><path d="M7 4v3.5l2 2" stroke="#8892A4" stroke-width="1.2" stroke-linecap="round"/></svg>
+              6 semanas
+            </span>
+            <button class="btn--outline-gold" data-modal-course="inversiones">Saber Más</button>
+          </div>
+        </article>
+
+        <article class="card fade-in" aria-label="Curso: Bienes Raíces Globales">
+          <div class="card__icon" aria-hidden="true">🏛️</div>
+          <p class="card__tag">Avanzado</p>
+          <h3 class="card__title">Bienes Raíces Globales</h3>
+          <p class="card__desc">
+            Estrategias para invertir en propiedades internacionales. Desde
+            mercados emergentes hasta los principales hubs inmobiliarios del mundo.
+          </p>
+          <div class="card__footer">
+            <span class="card__meta">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="6" stroke="#8892A4" stroke-width="1.2"/><path d="M7 4v3.5l2 2" stroke="#8892A4" stroke-width="1.2" stroke-linecap="round"/></svg>
+              8 semanas
+            </span>
+            <button class="btn--outline-gold" data-modal-course="bienes">Saber Más</button>
+          </div>
+        </article>
+
+        <article class="card fade-in" aria-label="Curso: Estrategias de Patrimonio">
+          <div class="card__icon" aria-hidden="true">💼</div>
+          <p class="card__tag">Premium</p>
+          <h3 class="card__title">Estrategias de Patrimonio</h3>
+          <p class="card__desc">
+            Planificación patrimonial integral: estructuras legales, protección
+            de activos, optimización fiscal y transmisión generacional.
+          </p>
+          <div class="card__footer">
+            <span class="card__meta">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="6" stroke="#8892A4" stroke-width="1.2"/><path d="M7 4v3.5l2 2" stroke="#8892A4" stroke-width="1.2" stroke-linecap="round"/></svg>
+              10 semanas
+            </span>
+            <button class="btn--outline-gold" data-modal-course="patrimonio">Saber Más</button>
+          </div>
+        </article>
+
+        <article class="card fade-in" aria-label="Curso: Evolución de la Reputación">
+          <div class="card__icon" aria-hidden="true">⭐</div>
+          <p class="card__tag">Especialización</p>
+          <h3 class="card__title">Evolución de la Reputación</h3>
+          <p class="card__desc">
+            Construye y gestiona tu marca financiera personal. Usa la reputación
+            como palanca para acceder a mejores oportunidades de inversión.
+          </p>
+          <div class="card__footer">
+            <span class="card__meta">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="6" stroke="#8892A4" stroke-width="1.2"/><path d="M7 4v3.5l2 2" stroke="#8892A4" stroke-width="1.2" stroke-linecap="round"/></svg>
+              7 semanas
+            </span>
+            <button class="btn--outline-gold" data-modal-course="reputacion">Saber Más</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       SOCIAL PROOF — Instagram + Testimonios
+  ════════════════════════════════════════════════════════ -->
+  <section class="section social-proof" id="comunidad" aria-labelledby="social-heading">
+    <div class="container">
+
+      <div class="social-proof__header">
+        <div>
+          <p class="label fade-in">Comunidad &amp; Resultados</p>
+          <h2 class="headline fade-in" id="social-heading" style="margin-bottom:0">Resultados reales de nuestros estudiantes</h2>
+        </div>
+        <a href="https://www.instagram.com/hamilsohn/"
+           target="_blank"
+           rel="noopener"
+           class="social-proof__ig-link fade-in">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          @hamilsohn en Instagram
+        </a>
+      </div>
+
+      <!-- Key numbers strip -->
+      <div class="results__stats fade-in" aria-label="Métricas de la comunidad">
+        <div class="results__stat">
+          <span class="results__stat-value">+119 pts</span>
+          <span class="results__stat-label">Mayor mejora de score en 3 meses</span>
+        </div>
+        <div class="results__stat">
+          <span class="results__stat-value">854</span>
+          <span class="results__stat-label">Score más alto alcanzado (Platinum)</span>
+        </div>
+        <div class="results__stat">
+          <span class="results__stat-value">RD$7.2M</span>
+          <span class="results__stat-label">Mayor desembolso bancario logrado</span>
+        </div>
+      </div>
+
+      <!-- Carousel -->
+      <div class="results__carousel-wrap fade-in" aria-label="Resultados reales de la comunidad">
+        <div class="results__carousel">
+          <div class="results__track" id="resultsTrack">
+
+            <!-- 1. Jancel: 598 → 717 en 3 meses -->
+            <div class="results__slide">
+              <div class="results__slide-img-wrap">
+                <img src="assets/images/image copy 3.png"
+                     alt="Jancel mejoró su score de 598 a 717 en 3 meses"
+                     loading="lazy">
+              </div>
+              <div class="results__slide-caption">
+                <span class="results__slide-tag results__slide-tag--score">+119 puntos en 3 meses</span>
+                <p class="results__slide-text">Jancel pasó de Borderline (598) a Gold (717) en 3 meses — "¡y subiendo!"</p>
+              </div>
+            </div>
+
+            <!-- 2. Score 816 / A — TransUnion -->
+            <div class="results__slide">
+              <div class="results__slide-img-wrap">
+                <img src="assets/images/image copy 4.png"
+                     alt="Score 816 categoría A en TransUnion"
+                     loading="lazy">
+              </div>
+              <div class="results__slide-caption">
+                <span class="results__slide-tag results__slide-tag--score">816 / A — TransUnion</span>
+                <p class="results__slide-text">"Casi súper élite" — categoría A alcanzada cancelando tarjetas estratégicamente</p>
+              </div>
+            </div>
+
+            <!-- 3. Moises: 854 Platinum — Equifax -->
+            <div class="results__slide">
+              <div class="results__slide-img-wrap">
+                <img src="assets/images/image copy 5.png"
+                     alt="Score 854 Platinum en Equifax"
+                     loading="lazy">
+              </div>
+              <div class="results__slide-caption">
+                <span class="results__slide-tag results__slide-tag--platinum">854 Platinum — Equifax</span>
+                <p class="results__slide-text">Moises A. alcanzó categoría Platinum en Equifax — "Progresando pero lento 🔥"</p>
+              </div>
+            </div>
+
+            <!-- 4. Score comparison: 659 → 782 (número tapado) -->
+            <div class="results__slide">
+              <div class="results__slide-img-wrap">
+                <img src="assets/images/image copy 6.png"
+                     alt="Comparación de score Sub-Prime 659 a Gold 782"
+                     loading="lazy">
+                <div class="results__slide-redact" aria-hidden="true"></div>
+              </div>
+              <div class="results__slide-caption">
+                <span class="results__slide-tag results__slide-tag--score">659 → 782 en un año</span>
+                <p class="results__slide-text">De Sub-Prime a categoría Gold — progreso documentado antes y después del programa</p>
+              </div>
+            </div>
+
+            <!-- 5. Pre-aprobación RD$2,500,000 -->
+            <div class="results__slide results__slide--highlight">
+              <div class="results__slide-img-wrap">
+                <img src="assets/images/image copy 7.png"
+                     alt="Pre-aprobación de RD$2,500,000"
+                     loading="lazy">
+              </div>
+              <div class="results__slide-caption">
+                <span class="results__slide-tag results__slide-tag--loan">RD$2,500,000 pre-aprobado</span>
+                <p class="results__slide-text">Pre-aprobación bancaria de 2.5 millones de pesos — válida hasta junio 2026</p>
+              </div>
+            </div>
+
+            <!-- 6. CFBHD — Préstamo RD$850,387 -->
+            <div class="results__slide">
+              <div class="results__slide-img-wrap">
+                <img src="assets/images/image.png"
+                     alt="Préstamo activo en CFBHD RD$850,387"
+                     loading="lazy">
+              </div>
+              <div class="results__slide-caption">
+                <span class="results__slide-tag results__slide-tag--loan">RD$850,387 — CFBHD</span>
+                <p class="results__slide-text">Préstamo personal a cuotas activo — construyendo historial crediticio sólido</p>
+              </div>
+            </div>
+
+            <!-- 7. Crediclick — RD$1,000,000 -->
+            <div class="results__slide">
+              <div class="results__slide-img-wrap">
+                <img src="assets/images/image copy.png"
+                     alt="Cupo aprobado en Crediclick RD$1,000,000"
+                     loading="lazy">
+              </div>
+              <div class="results__slide-caption">
+                <span class="results__slide-tag results__slide-tag--loan">RD$1,000,000 — Crediclick</span>
+                <p class="results__slide-text">Cupo de crédito aprobado de un millón de pesos — acceso a capital real</p>
+              </div>
+            </div>
+
+            <!-- 8. BHD — Desembolso RD$7,200,000 -->
+            <div class="results__slide results__slide--highlight">
+              <div class="results__slide-img-wrap">
+                <img src="assets/images/image copy 2.png"
+                     alt="Desembolso BHD RD$7,200,000"
+                     loading="lazy">
+              </div>
+              <div class="results__slide-caption">
+                <span class="results__slide-tag results__slide-tag--loan">RD$7,200,000 desembolsados</span>
+                <p class="results__slide-text">El mayor resultado de la comunidad: 7.2 millones de pesos desembolsados por BHD — mayo 2026</p>
+              </div>
+            </div>
+
+          </div><!-- /track -->
+        </div><!-- /carousel -->
+
+        <!-- Controls -->
+        <div class="results__nav">
+          <button class="results__arrow" id="resultsPrev" aria-label="Anterior">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="results__dots" id="resultsDots"></div>
+          <button class="results__arrow" id="resultsNext" aria-label="Siguiente">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M7 4l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+      </div><!-- /carousel-wrap -->
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       YOUTUBE VIDEOS
+       ─────────────────────────────────────────────────────
+       Para añadir un video real:
+       1. Ve a youtube.com y abre el video
+       2. Copia el ID del URL (los 11 caracteres tras "watch?v=")
+       3. Reemplaza el src del iframe:
+          src="https://www.youtube-nocookie.com/embed/TU_VIDEO_ID"
+  ════════════════════════════════════════════════════════ -->
+  <section class="section youtube" id="videos" aria-labelledby="youtube-heading">
+    <div class="container">
+
+      <p class="label fade-in">Canal de YouTube</p>
+      <h2 class="headline fade-in" id="youtube-heading">Contenido que Transforma</h2>
+      <p class="subtext fade-in">Estrategias reales, casos de éxito y educación financiera sin filtros — directo desde el canal de Hamilsohn.</p>
+
+      <!-- ── Featured video — n7PBYvPL98s ── -->
+      <div class="youtube__featured fade-in">
+
+        <div class="youtube__featured-embed">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/n7PBYvPL98s?si=-fTbj5b2PKPB_-fC"
+            title="Así logró RD$4,000,000 en 8 meses — Hamilsohn"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <div class="youtube__featured-copy">
+          <div class="youtube__featured-meta">
+            <span class="youtube__yt-badge">
+              <svg width="14" height="10" viewBox="0 0 24 17" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 2.5S23.2.7 22.4 0C21.4-1 20.3-.9 19.8-.9 16.5-1 12-.9 12-.9s-4.5-.1-7.8.1C3.7-.7 2.6-.9 1.6 0 .8.7.5 2.5.5 2.5S.2 4.6.2 6.7v2c0 2 .3 4.2.3 4.2s.3 1.8 1.1 2.5c1 .9 2.4.9 3 1C6.5 16.6 12 16.7 12 16.7s4.5 0 7.8-.2c.5-.1 1.6-.2 2.6-1.1.8-.7 1.1-2.5 1.1-2.5s.3-2.1.3-4.2v-2c0-2-.3-4.2-.3-4.2zM9.7 11.5V5l6.6 3.3-6.6 3.2z"/>
+              </svg>
+              YouTube
+            </span>
+          </div>
+          <h3 class="youtube__featured-title">
+            Así Logró <em>RD$4,000,000</em> en 8 Meses — Revela Todas Sus Estrategias
+          </h3>
+          <p class="youtube__featured-desc">
+            Un caso real de un estudiante que aplicó las metodologías de Hamilsohn y transformó completamente su situación financiera. Bienes raíces, inversiones y mentalidad de élite.
+          </p>
+          <a href="https://www.youtube.com/@HamilsohnMendez"
+             target="_blank" rel="noopener"
+             class="btn btn--youtube">
+            <svg width="18" height="18" viewBox="0 0 24 17" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 2.5S23.2.7 22.4 0C21.4-1 20.3-.9 19.8-.9 16.5-1 12-.9 12-.9s-4.5-.1-7.8.1C3.7-.7 2.6-.9 1.6 0 .8.7.5 2.5.5 2.5S.2 4.6.2 6.7v2c0 2 .3 4.2.3 4.2s.3 1.8 1.1 2.5c1 .9 2.4.9 3 1C6.5 16.6 12 16.7 12 16.7s4.5 0 7.8-.2c.5-.1 1.6-.2 2.6-1.1.8-.7 1.1-2.5 1.1-2.5s.3-2.1.3-4.2v-2c0-2-.3-4.2-.3-4.2zM9.7 11.5V5l6.6 3.3-6.6 3.2z"/>
+            </svg>
+            Ver Canal Completo
+          </a>
+        </div>
+      </div>
+
+      <!-- ── Video grid ── -->
+      <div class="youtube__grid youtube__grid--2">
+
+        <div class="youtube__card fade-in">
+          <div class="youtube__card-embed">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/n7PBYvPL98s?si=-fTbj5b2PKPB_-fC"
+              title="Así logró RD$4,000,000 en 8 meses"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+          <div class="youtube__card-info">
+            <p class="youtube__card-title">Así logró RD$4,000,000 en 8 meses — Revela todas sus estrategias</p>
+            <p class="youtube__card-meta">Hamilsohn · Caso de Éxito</p>
+          </div>
+        </div>
+
+        <div class="youtube__card fade-in">
+          <div class="youtube__card-embed">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/F0WPnZnKp0E?si=Ol61Tuv-UKpOULxJ"
+              title="Video de Hamilsohn"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+          <div class="youtube__card-info">
+            <p class="youtube__card-title">Estrategias de inversión y patrimonio con Hamilsohn</p>
+            <p class="youtube__card-meta">Hamilsohn · Finanzas &amp; Inversiones</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="youtube__cta-row fade-in">
+        <a href="https://www.youtube.com/@HamilsohnMendez"
+           target="_blank" rel="noopener"
+           class="btn btn--youtube">
+          <svg width="18" height="18" viewBox="0 0 24 17" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 2.5S23.2.7 22.4 0C21.4-1 20.3-.9 19.8-.9 16.5-1 12-.9 12-.9s-4.5-.1-7.8.1C3.7-.7 2.6-.9 1.6 0 .8.7.5 2.5.5 2.5S.2 4.6.2 6.7v2c0 2 .3 4.2.3 4.2s.3 1.8 1.1 2.5c1 .9 2.4.9 3 1C6.5 16.6 12 16.7 12 16.7s4.5 0 7.8-.2c.5-.1 1.6-.2 2.6-1.1.8-.7 1.1-2.5 1.1-2.5s.3-2.1.3-4.2v-2c0-2-.3-4.2-.3-4.2zM9.7 11.5V5l6.6 3.3-6.6 3.2z"/>
+          </svg>
+          Suscríbete al Canal
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       MENTOR
+  ════════════════════════════════════════════════════════ -->
+  <section class="section section--alt mentor" id="mentor" aria-labelledby="mentor-heading">
+    <div class="container grid-2">
+
+      <div class="mentor__image-wrap fade-in">
+        <div class="mentor__image-frame">
+          <img
+            src="assets/images/mentor.png"
+            alt="Hamilsohn — Estratega Financiero y Educator de Inversiones"
+            onerror="this.outerHTML='<div class=\'mentor__placeholder\'>👨🏾‍💼</div>'"
+          />
+        </div>
+        <div class="mentor__image-glow" aria-hidden="true"></div>
+        <div class="mentor__badge">
+          <div class="mentor__badge-value">+15</div>
+          <div class="mentor__badge-label">Años de experiencia</div>
+        </div>
+      </div>
+
+      <div class="mentor__content fade-in">
+        <p class="label">Tu Mentor</p>
+        <h2 class="mentor__name" id="mentor-heading">Hamilsohn</h2>
+        <p class="mentor__role">Estratega Financiero &amp; Educator de Inversiones</p>
+
+        <p class="mentor__bio">
+          Con más de 15 años en los mercados financieros y la industria de bienes
+          raíces globales, he guiado a cientos de hispanohablantes a tomar control
+          de su futuro económico. Mi enfoque combina educación práctica con
+          estrategias institucionales adaptadas al mundo real.
+        </p>
+
+        <ul class="mentor__achievements" aria-label="Logros y experiencia">
+          <li class="mentor__achievement">
+            <div class="mentor__achievement-icon" aria-hidden="true">📊</div>
+            <div>
+              <p class="mentor__achievement-title">Experto en Mercados Financieros</p>
+              <p class="mentor__achievement-desc">Más de 15 años operando en mercados de capitales internacionales con enfoque en renta variable y activos alternativos.</p>
+            </div>
+          </li>
+          <li class="mentor__achievement">
+            <div class="mentor__achievement-icon" aria-hidden="true">🏛️</div>
+            <div>
+              <p class="mentor__achievement-title">Inversor en Bienes Raíces</p>
+              <p class="mentor__achievement-desc">Portafolio diversificado en múltiples mercados internacionales con estrategias de alto rendimiento.</p>
+            </div>
+          </li>
+          <li class="mentor__achievement">
+            <div class="mentor__achievement-icon" aria-hidden="true">🎓</div>
+            <div>
+              <p class="mentor__achievement-title">Educator Financiero Certificado</p>
+              <p class="mentor__achievement-desc">+500 estudiantes formados con metodología práctica y resultados verificables.</p>
+            </div>
+          </li>
+        </ul>
+
+        <a
+          href="https://wa.me/18499253244?text=Hola%20Hamilsohn%2C%20me%20gustar%C3%ADa%20conocer%20m%C3%A1s%20sobre%20tu%20metodolog%C3%ADa%20de%20ense%C3%B1anza"
+          target="_blank"
+          rel="noopener"
+          class="btn btn--primary"
+        >
+          Conectar con el Mentor
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       ASESORÍA 1-A-1
+  ════════════════════════════════════════════════════════ -->
+  <section class="section section--dark asesoria" id="asesoria" aria-labelledby="asesoria-heading">
+    <div class="asesoria__inner">
+
+      <div class="asesoria__icon fade-in" aria-hidden="true">💬</div>
+
+      <h2 class="headline fade-in" id="asesoria-heading">
+        Asesoría <span class="text-gold">1 a 1</span> Personalizada
+      </h2>
+
+      <p class="subtext fade-in" style="margin: 0 auto 48px; text-align: center;">
+        ¿Tienes preguntas específicas sobre tu situación financiera? Agenda una
+        sesión personalizada y recibe orientación directa adaptada a tus metas.
+      </p>
+
+      <a
+        href="https://wa.me/18499253244?text=Hola%20Hamilsohn%2C%20estoy%20interesado%20en%20agendar%20una%20asesor%C3%ADa%201%20a%201%20personalizada"
+        target="_blank"
+        rel="noopener"
+        class="btn btn--whatsapp fade-in"
+        aria-label="Agendar asesoría por WhatsApp"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Agendar Asesoría por WhatsApp
+      </a>
+
+      <p class="asesoria__note fade-in">
+        Respuesta en menos de 24 horas &nbsp;·&nbsp; Sesión de 60 minutos &nbsp;·&nbsp; 100% online
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════ -->
+  <footer class="footer" id="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer__grid">
+
+        <div class="footer__brand">
+          <div class="footer__brand-logo">hamil<span>sohn</span></div>
+          <p class="footer__brand-desc">
+            Educación financiera de élite para el mundo hispanohablante.
+            Construye patrimonio, protege tus activos y escala tu futuro.
+          </p>
+        </div>
+
+        <nav aria-label="Enlaces del sitio">
+          <p class="footer__col-title">Enlaces</p>
+          <ul class="footer__links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#cursos">Cursos</a></li>
+            <li><a href="#mentor">Mentor</a></li>
+            <li><a href="#asesoria">Asesoría</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <p class="footer__col-title">Contacto</p>
+          <ul class="footer__links">
+            <li><a href="https://wa.me/18499253244" target="_blank" rel="noopener">+1 (849) 925-3244</a></li>
+            <li><a href="mailto:contacto@hamilsohn.com">contacto@hamilsohn.com</a></li>
+            <li><a href="#asesoria">Agendar Sesión</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer__col-title">Redes Sociales</p>
+          <div class="footer__socials" role="list" aria-label="Redes sociales">
+            <a href="https://www.instagram.com/hamilsohn/" target="_blank" rel="noopener" class="footer__social-link" role="listitem" aria-label="Instagram" title="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" role="listitem" aria-label="YouTube" title="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" role="listitem" aria-label="TikTok" title="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" role="listitem" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 <span>hamilsohn</span> — Todos los derechos reservados</p>
+        <p class="footer__copy">Hecho con excelencia para el mundo hispanohablante</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       MODAL (shell — content injected by js/modules/modal.js)
+  ════════════════════════════════════════════════════════ -->
+  <div
+    class="modal-overlay"
+    id="js-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+  >
+    <div class="modal">
+      <button class="modal__close" onclick="closeModal()" aria-label="Cerrar">✕</button>
+      <div id="js-modal-body"></div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCRIPTS — ES modules, loaded after paint
+  ════════════════════════════════════════════════════════ -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
